@@ -24,7 +24,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # Tüm commit geçmişini al
-          ssh-key: ${{ secrets.MAIN_PUSH_DEPLOY_KEY }}
+          # Uzun ömürlü deploy key'i yalnızca main'e push edilen olaylarda kullan.
+          # pull_request'ta gereksiz (o olayda push adımı çalışmıyor) ve key main
+          # korumasını bypass ettiği için PR ağacına verilmemeli.
+          ssh-key: ${{ github.event_name != 'pull_request' && secrets.MAIN_PUSH_DEPLOY_KEY || '' }}
 
       - name: Push için SSH remote ayarla
         run: git remote set-url origin "git@github.com:${GITHUB_REPOSITORY}.git"
