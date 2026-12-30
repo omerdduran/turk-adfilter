@@ -7,8 +7,20 @@
 ! OTOMATIK ÜRETİLDİ — düzenlemeyin. Kaynak: turk-adfilter.txt
 ! (scripts/generate_categories.py). Katkı için ana listeyi kullanın.
 !
+||ambelbet.com^
+||artemisaffiliates.com^
+||banners.tempobet.com^
+||betburdaaffiliates.com^
+||betkanyon100.com^
+||betlox.com^
+||betwinnerpromo.com^
+||bo.facesbet.com^
+||cmsbetconstruct.com^
 ||mobilbahis365.mobi^
 ||partners.betbooaffiliates.com^
+||perabetads.com^
+||vegabet.net^
+||partnerx.bethub.io^$all
 ||bitcasino365.b-cdn.net^
 @@||iddaaorantahmin.com/cm-site/tema/iddaa/js/adsby.js
 iddaaorantahmin.com#$#.reklam-alan-tam { position: absolute!important; left: -3000px!important; }
@@ -45,6 +57,8 @@ casinokazan.net##.onerilenler
 bahisanaliz31.com,bahisanaliz32.com,bahisanaliz33.com,bahisanaliz34.com,bahisanaliz35.com,bahisanaliz36.com,bahisanaliz37.com,bahisanaliz38.com,bahisanaliz39.com,bahisanaliz40.com,bahisanaliz41.com,bahisanaliz42.com,bahisanaliz43.com,bahisanaliz44.com,bahisanaliz45.com,bahisanaliz46.com,bahisanaliz47.com,bahisanaliz48.com,bahisanaliz49.com,bahisanaliz50.com###bottomBx
 bahisanaliz31.com,bahisanaliz32.com,bahisanaliz33.com,bahisanaliz34.com,bahisanaliz35.com,bahisanaliz36.com,bahisanaliz37.com,bahisanaliz38.com,bahisanaliz39.com,bahisanaliz40.com,bahisanaliz41.com,bahisanaliz42.com,bahisanaliz43.com,bahisanaliz44.com,bahisanaliz45.com,bahisanaliz46.com,bahisanaliz47.com,bahisanaliz48.com,bahisanaliz49.com,bahisanaliz50.com###SolBlok div.hideMobil
 bahisanaliz31.com,bahisanaliz32.com,bahisanaliz33.com,bahisanaliz34.com,bahisanaliz35.com,bahisanaliz36.com,bahisanaliz37.com,bahisanaliz38.com,bahisanaliz39.com,bahisanaliz40.com,bahisanaliz41.com,bahisanaliz42.com,bahisanaliz43.com,bahisanaliz44.com,bahisanaliz45.com,bahisanaliz46.com,bahisanaliz47.com,bahisanaliz48.com,bahisanaliz49.com,bahisanaliz50.com##iframe[src*="/a_kutu/"]
+||betexpertv*.live/wp-content/uploads/
+betexpertv173.live,betexpertv174.live,betexpertv175.live,betexpertv176.live,betexpertv177.live,betexpertv178.live,betexpertv179.live,betexpertv180.live,betexpertv181.live,betexpertv182.live,betexpertv183.live,betexpertv184.live,betexpertv185.live,betexpertv186.live,betexpertv187.live,betexpertv188.live,betexpertv189.live,betexpertv190.live##.pageskin
 [$domain=/(^\|.+\.)canlitribun\d+\.live/]###xbetpu
 bycasino223.com##.pushengage-opt-in__large-safari-style--light.pushengage-opt-in__large-safari-style--desktop.pushengage-opt-in__large-safari-style
 ||www.1261mobilbahis.com^
@@ -59,6 +73,7 @@ bycasino223.com##.pushengage-opt-in__large-safari-style--light.pushengage-opt-in
 ||1271mobilbahis.com^
 ||mobilbahis9101.com^
 ||casinomaxi9101.com^
+||dedebet-mobilgirisyaptrr.com^
 ||meritking3201.com^
 ||11586bets10.com^
 ||11573bets10.com^
