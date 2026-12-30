@@ -30,25 +30,18 @@
         "created_at": "2026-12-29T23:50:16.662033"
       },
       {
-        "backup_file": "hosts_20261230_001819.txt",
-        "timestamp": "20261230_001819",
+        "backup_file": "hosts_20261230_094613.txt",
+        "timestamp": "20261230_094613",
         "size": 22176,
         "hash": "54688a9977553e8a474127b53ac0c4ff8bbde4b651e05e24c9e19c3642644a72",
-        "created_at": "2026-12-30T00:18:19.976007"
+        "created_at": "2026-12-30T09:46:13.872777"
       }
     ],
     "last_hash": "54688a9977553e8a474127b53ac0c4ff8bbde4b651e05e24c9e19c3642644a72",
-    "last_backup": "20261230_001819"
+    "last_backup": "20261230_094613"
   },
   "turk-adfilter.txt": {
     "backups": [
-      {
-        "backup_file": "turk-adfilter_20260712_213705.txt",
-        "timestamp": "20260712_213705",
-        "size": 375956,
-        "hash": "bbd967361ede7ca758be5aa177e2eabbb4ff0a93ac5aab4e97230d0708a1abcf",
-        "created_at": "2026-07-12T21:37:05.914750"
-      },
       {
         "backup_file": "turk-adfilter_20261025_083913.txt",
         "timestamp": "20261025_083913",
@@ -111,9 +104,16 @@
         "size": 365075,
         "hash": "2cdd45d356c03aafc46d0a061f2084d3c320279f7fbc110525fb44d01a67e2dc",
         "created_at": "2026-12-30T00:18:19.977478"
+      },
+      {
+        "backup_file": "turk-adfilter_20261230_094613.txt",
+        "timestamp": "20261230_094613",
+        "size": 365075,
+        "hash": "fa31816962c458eb533d638ac09c03e729d5000d08f6a4bf1851ce22c01fabb8",
+        "created_at": "2026-12-30T09:46:13.873826"
       }
     ],
-    "last_hash": "2cdd45d356c03aafc46d0a061f2084d3c320279f7fbc110525fb44d01a67e2dc",
-    "last_backup": "20261230_001819"
+    "last_hash": "fa31816962c458eb533d638ac09c03e729d5000d08f6a4bf1851ce22c01fabb8",
+    "last_backup": "20261230_094613"
   }
 }
