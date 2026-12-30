@@ -5,6 +5,10 @@ Format [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) temellidir ve pr
 
 All notable changes to this project are documented in this file.
 
+## [1.9.8] - 2026-12-30
+
+- fix(filter): diziizle popunder reklam scriptini engelle (#110)
+
 ## [1.9.7] - 2026-10-25
 
 - docs: add a legal notice and an attribution policy (#85)
@@ -93,6 +97,7 @@ v1.8.0'dan bu yana biriken tüm çalışma tek sürümde toplandı: kategori alt
 ## [1.8.0] - 2026-03-23
 - DNS format üreticisi (dnsmasq, Unbound, BIND RPZ) + kurulum dokümantasyonu.
 
+[1.9.8]: https://github.com/omerdduran/turk-adfilter/compare/v1.9.7...v1.9.8
 [1.9.7]: https://github.com/omerdduran/turk-adfilter/compare/v1.9.6...v1.9.7
 [1.9.6]: https://github.com/omerdduran/turk-adfilter/compare/v1.9.5...v1.9.6
 [1.9.5]: https://github.com/omerdduran/turk-adfilter/compare/v1.9.4...v1.9.5
