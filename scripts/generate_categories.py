@@ -31,6 +31,9 @@ GAMBLING_PATTERNS = [
     "betvole", "supertotobet", "tolobet", "imajbet", "meritking", "dumanbet",
     "slot", "poker", "rulet", "baccarat", "gambling", "mobilbahis", "restbet",
     "betcup", "betebet", "betasus", "grandpashabet", "pusulabet", "betwoon",
+    "ambelbet", "artemisaffiliates", "betburda", "betconstruct", "betexper",
+    "bethub", "betkanyon", "betlox", "betwinner", "betzeplin", "dedebet",
+    "facesbet", "modabet", "perabet", "scorbet", "tempobet", "vegabet",
 ]
 GAMBLING_RE = re.compile("|".join(re.escape(p) for p in GAMBLING_PATTERNS), re.IGNORECASE)
 

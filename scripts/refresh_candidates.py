@@ -211,16 +211,22 @@ def brand_stem(stem):
     return re.sub(r"[^a-z0-9]", "", stem)
 
 
-def brand_tokens(path=BAHIS_LIST, min_length=5, min_occurrences=2):
-    """Derive brand tokens from the gambling list instead of hard-coding them."""
+def brand_tokens(path=BAHIS_LIST, min_length=5, min_occurrences=2, extra_domains=()):
+    """Derive brand tokens from the gambling list instead of hard-coding them.
+
+    `extra_domains` carries the pruned mirrors from the graveyard: without them
+    pruning a brand's last live mirror also drops the brand from crt.sh
+    discovery, so fewer new mirrors of it are found the week after.
+    """
+    domains = [domain.lower() for domain in extra_domains]
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            match = DOMAIN_RULE_RE.match(line.strip())
+            if match:
+                domains.append(match.group(1).lower())
     counts = {}
-    if not path.exists():
-        return []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        match = DOMAIN_RULE_RE.match(line.strip())
-        if not match:
-            continue
-        labels = match.group(1).lower().split(".")
+    for domain in domains:
+        labels = domain.split(".")
         if len(labels) < 2:
             continue
         token = brand_stem(labels[-2])
@@ -228,6 +234,18 @@ def brand_tokens(path=BAHIS_LIST, min_length=5, min_occurrences=2):
             counts[token] = counts.get(token, 0) + 1
     return [token for token, count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
             if count >= min_occurrences]
+
+
+def gambling_graveyard(state):
+    """Graveyard domains that classify as gambling, for brand token counting."""
+    import generate_categories
+
+    overrides = generate_categories.load_overrides()
+    return [
+        domain
+        for domain in state["graveyard"]
+        if generate_categories.classify(f"||{domain}^", overrides) == "gambling"
+    ]
 
 
 def registrable(host):
@@ -384,7 +402,7 @@ def main():
 
     # 3. additions from crt.sh
     additions = list(back)
-    tokens = brand_tokens()
+    tokens = brand_tokens(extra_domains=gambling_graveyard(state))
     if tokens and not args.no_crt:
         week = datetime.now(timezone.utc).isocalendar()[1]
         start = (week * args.tokens) % len(tokens)

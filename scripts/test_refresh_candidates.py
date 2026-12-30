@@ -47,6 +47,18 @@ class TestBrandTokens(unittest.TestCase):
     def test_returns_empty_for_missing_file(self):
         self.assertEqual(rc.brand_tokens(path=type(rc.BAHIS_LIST)("/nonexistent/list.txt")), [])
 
+    def test_counts_pruned_mirrors_from_graveyard(self):
+        tokens = rc.brand_tokens(
+            path=type(rc.BAHIS_LIST)(self.tmp.name),
+            extra_domains=["casinomaxi9109.com", "10010bets10.com"],
+        )
+        self.assertIn("casinomaxi", tokens, "mezarlıktaki mirror marka token'ını tamamlamalı")
+        self.assertIn("bets10", tokens)
+
+    def test_gambling_graveyard_keeps_only_gambling_domains(self):
+        state = {"graveyard": {"10010bets10.com": {}, "ads.example.com": {}}}
+        self.assertEqual(rc.gambling_graveyard(state), ["10010bets10.com"])
+
 
 class TestCandidateFilter(unittest.TestCase):
     def test_rejects_internal_subdomains(self):
