@@ -1,5 +1,5 @@
 # Generated from turk-adfilter.txt for DNS blocklists
-# Total domains: 891
+# Total domains: 892
 
 0.0.0.0 10001bets10.com
 0.0.0.0 10002bets10.com
@@ -373,6 +373,7 @@
 0.0.0.0 d.haberler.com
 0.0.0.0 d.sondakika.com
 0.0.0.0 d.turn.com
+0.0.0.0 d1x8z4j3m8tru4.cloudfront.net
 0.0.0.0 d2pspvbdjxwkpo.cloudfront.net
 0.0.0.0 da-ads.com
 0.0.0.0 datacollection.beymen.com
