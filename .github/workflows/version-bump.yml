@@ -3,13 +3,36 @@ name: Version Bump & Release
 # Yalnızca filtre listesi içeriği değiştiğinde sürüm atar. Web, doküman, CI ve
 # araç değişiklikleri release üretmez; aksi hâlde her küçük PR ayrı bir sürüm
 # oluyor ve sürüm numarası anlamını yitiriyor.
+#
+# Tetikleyici push (main) + workflow_dispatch; pull_request_target değil:
+# GitHub public repolarda pull_request_target'ı varsayılan olarak engelliyor,
+# run hiç başlamıyor. Push'ta PR numarası/başlığı merge commit'inin PR'ından
+# API ile okunur; elle tetiklemede bump girdisi ve isteğe bağlı PR bilgisi
+# kullanılır.
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches:
       - main
     paths:
       - 'turk-adfilter.txt'
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Sürüm artışı'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+      pr_title:
+        description: 'CHANGELOG satırı için başlık (boş bırakılabilir)'
+        required: false
+        default: ''
+      pr_number:
+        description: 'CHANGELOG satırı için PR numarası (boş bırakılabilir)'
+        required: false
+        default: ''
 
 concurrency:
   group: main-writes
@@ -17,7 +40,9 @@ concurrency:
 
 jobs:
   version-bump:
-    if: github.event.pull_request.merged == true
+    # Release commit'i [skip ci] taşır; yine de push'ta head_commit'te skip ci
+    # varsa çalışmayı atla (elle tetikleme etkilenmez).
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -73,18 +98,32 @@ jobs:
           latest_tag=$(git describe --tags --abbrev=0 || echo "0.0.0")
           echo "latest_tag=$latest_tag" >> $GITHUB_OUTPUT
 
+      - name: PR bilgisini bul
+        id: pr
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" --jq '.[0].title // ""')
+          number=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" --jq '.[0].number // ""')
+          echo "title=$title" >> "$GITHUB_OUTPUT"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
       - name: Determine bump type from PR title
         id: bump_type
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_TITLE: ${{ steps.pr.outputs.title }}
+          DISPATCH_BUMP: ${{ inputs.bump }}
         run: |
-          PR_TITLE="${{ github.event.pull_request.title }}"
-          if echo "$PR_TITLE" | grep -iq '\[bump:major\]'; then
-            echo "type=major" >> $GITHUB_OUTPUT
+          if [ "$EVENT" = "workflow_dispatch" ] && [ -n "$DISPATCH_BUMP" ]; then
+            echo "type=$DISPATCH_BUMP" >> "$GITHUB_OUTPUT"
+          elif echo "$PR_TITLE" | grep -iq '\[bump:major\]'; then
+            echo "type=major" >> "$GITHUB_OUTPUT"
           elif echo "$PR_TITLE" | grep -iq '\[bump:minor\]'; then
-            echo "type=minor" >> $GITHUB_OUTPUT
-          elif echo "$PR_TITLE" | grep -iq '\[bump:patch\]'; then
-            echo "type=patch" >> $GITHUB_OUTPUT
+            echo "type=minor" >> "$GITHUB_OUTPUT"
           else
-            echo "type=patch" >> $GITHUB_OUTPUT
+            echo "type=patch" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Update version in filter list
@@ -95,8 +134,8 @@ jobs:
         # Sürüm başlığı ile changelog aynı anda yazılmazsa changelog her sürümde
         # tam bir geri kalır (v1.9.2-v1.9.4 böyle belgesiz yayınlandı).
         env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ steps.pr.outputs.title || inputs.pr_title }}
+          PR_NUMBER: ${{ steps.pr.outputs.number || inputs.pr_number }}
         run: |
           python scripts/update_changelog.py
 
