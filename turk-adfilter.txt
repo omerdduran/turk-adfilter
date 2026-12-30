@@ -331,6 +331,7 @@
 ||d.haberler.com^
 ||d.sondakika.com^
 ||d.turn.com^
+||d1x8z4j3m8tru4.cloudfront.net^
 ||da-ads.com^
 ||datacollection.beymen.com^
 ||dataroid.com^
