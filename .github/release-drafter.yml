@@ -2,31 +2,35 @@ name-template: 'v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
 categories:
   - title: '🚀 Özellikler / Features'
-    labels:
-      - 'feat'
-      - 'feature'
-      - 'enhancement'
+    when:
+      labels:
+        - 'feat'
+        - 'feature'
+        - 'enhancement'
   - title: '🐛 Hata Düzeltmeleri / Bug Fixes'
-    labels:
-      - 'fix'
-      - 'bug'
+    when:
+      labels:
+        - 'fix'
+        - 'bug'
   - title: '🧰 Bakım / Maintenance'
-    labels:
-      - 'chore'
-      - 'refactor'
-      - 'style'
-      - 'perf'
-      - 'test'
-      - 'chore(ci)'
-      - 'chore(deps)'
-      - 'chore(release)'
-      - 'chore(*)'
+    when:
+      labels:
+        - 'chore'
+        - 'refactor'
+        - 'style'
+        - 'perf'
+        - 'test'
+        - 'chore(ci)'
+        - 'chore(deps)'
+        - 'chore(release)'
+        - 'chore(*)'
   - title: '📚 Dokümantasyon / Documentation'
-    labels:
-      - 'docs'
-      - 'documentation'
-      - 'readme'
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+    when:
+      labels:
+        - 'docs'
+        - 'documentation'
+        - 'readme'
+change-template: '- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)'
 no-changes-template: 'Bu sürümde değişiklik yok. / No changes in this release.'
 template: |
   > Önceki sürüm: $PREVIOUS_TAG
